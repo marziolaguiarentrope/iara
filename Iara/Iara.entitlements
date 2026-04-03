@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+    <!-- ══════════════════════════════════════════════
+         PUSH NOTIFICATIONS
+         Capability: Push Notifications
+         Ativar em: Signing & Capabilities → + → Push Notifications
+    ══════════════════════════════════════════════ -->
+    <key>aps-environment</key>
+    <string>development</string>
+    <!-- Troque para "production" antes do upload para o App Store -->
+
+    <!-- ══════════════════════════════════════════════
+         IN-APP PURCHASE (StoreKit 2)
+         Capability: In-App Purchase
+         Não gera uma chave no .entitlements — é ativada via
+         Signing & Capabilities automaticamente pelo Xcode,
+         mas declaramos aqui para garantir consistência.
+    ══════════════════════════════════════════════ -->
+
+    <!-- ══════════════════════════════════════════════
+         HEALTHKIT
+         Capability: HealthKit
+         Permite ler/escrever dados de ciclo menstrual
+         no Apple Health (opcional mas recomendado).
+    ══════════════════════════════════════════════ -->
+    <key>com.apple.developer.healthkit</key>
+    <true/>
+    <key>com.apple.developer.healthkit.access</key>
+    <array>
+        <string>health-records</string>
+    </array>
+
+    <!-- ══════════════════════════════════════════════
+         ICLOUD (SwiftData sync futura — desativado por padrão)
+         Descomente quando quiser ativar sync entre dispositivos.
+    ══════════════════════════════════════════════ -->
+    <!--
+    <key>com.apple.developer.icloud-container-identifiers</key>
+    <array>
+        <string>iCloud.br.com.iara.app</string>
+    </array>
+    <key>com.apple.developer.icloud-services</key>
+    <array>
+        <string>CloudKit</string>
+    </array>
+    <key>com.apple.developer.ubiquity-kvstore-identifier</key>
+    <string>$(TeamIdentifierPrefix)br.com.iara.app</string>
+    -->
+
+    <!-- ══════════════════════════════════════════════
+         APP GROUPS (compartilhar dados com widgets futuros)
+    ══════════════════════════════════════════════ -->
+    <!--
+    <key>com.apple.security.application-groups</key>
+    <array>
+        <string>group.br.com.iara.app</string>
+    </array>
+    -->
+
+</dict>
+</plist>

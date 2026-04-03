@@ -1,0 +1,137 @@
+name: Iara
+options:
+  bundleIdPrefix: br.com.iara
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "15.0"
+  defaultConfig: Debug
+  groupSortPosition: top
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+    TARGETED_DEVICE_FAMILY: "1"        # iPhone only (use "1,2" for iPad too)
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_STRICT_CONCURRENCY: complete
+    ENABLE_PREVIEWS: YES
+
+configs:
+  Debug: debug
+  Release: release
+
+targets:
+  Iara:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+
+    # ── Source files ───────────────────────────────────────────────
+    sources:
+      - path: Iara
+        excludes:
+          - "**/*.md"
+
+    # ── Resources ─────────────────────────────────────────────────
+    resources:
+      - path: Iara/Assets.xcassets
+      - path: Iara/Preview Content
+        buildPhase: none
+        type: folder
+
+    # ── Info.plist ────────────────────────────────────────────────
+    info:
+      path: Iara/Info.plist
+      properties:
+        CFBundleName: Iara
+        CFBundleDisplayName: Iara
+        CFBundleIdentifier: br.com.iara.app
+        CFBundleVersion: "1"
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleDevelopmentRegion: pt_BR
+        CFBundleExecutable: $(EXECUTABLE_NAME)
+        CFBundlePackageType: APPL
+        LSRequiresIPhoneOS: true
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        UILaunchScreen:
+          UIColorName: LaunchScreenBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        # ── Privacy strings (App Store requires all used frameworks) ──
+        NSCameraUsageDescription: >
+          A Iara usa a câmera para fotografar testes de ovulação e de gravidez e ler o resultado automaticamente.
+        NSPhotoLibraryUsageDescription: >
+          A Iara acessa sua galeria para adicionar fotos ao diário da gestação.
+        NSPhotoLibraryAddUsageDescription: >
+          A Iara salva fotos do diário da gestação na sua biblioteca.
+        NSUserNotificationsUsageDescription: >
+          A Iara envia lembretes sobre seu ciclo, janela fértil, temperatura basal e registros diários.
+        NSHealthShareUsageDescription: >
+          A Iara pode ler dados de ciclo menstrual do Apple Health para melhorar as previsões.
+        NSHealthUpdateUsageDescription: >
+          A Iara pode salvar dados de ciclo menstrual no Apple Health.
+
+    # ── Entitlements ──────────────────────────────────────────────
+    entitlements:
+      path: Iara/Iara.entitlements
+
+    # ── Build settings per config ─────────────────────────────────
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: br.com.iara.app
+        INFOPLIST_FILE: Iara/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Iara/Iara.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        DEVELOPMENT_TEAM: ""           # ← preencha com seu Team ID da Apple
+        CODE_SIGN_STYLE: Automatic
+        ENABLE_BITCODE: NO
+        SWIFT_OPTIMIZATION_LEVEL: "-Onone"  # override below for Release
+      configs:
+        Release:
+          SWIFT_OPTIMIZATION_LEVEL: "-O"
+          DEBUG_INFORMATION_FORMAT: "dwarf-with-dsym"
+          VALIDATE_PRODUCT: YES
+
+    # ── Capabilities ──────────────────────────────────────────────
+    capabilities:
+      com.apple.Push:                  # Push Notifications
+        development: true
+      com.apple.InAppPurchase: {}      # In-App Purchase (StoreKit)
+      com.apple.HealthKit:             # HealthKit (optional — ciclo menstrual)
+        healthKitCapabilities:
+          - HKObjectTypeIdentifierMenstrualFlow
+          - HKObjectTypeIdentifierOvulationTestResult
+          - HKObjectTypeIdentifierBasalBodyTemperature
+          - HKObjectTypeIdentifierCervicalMucusQuality
+
+    # ── Frameworks ────────────────────────────────────────────────
+    dependencies:
+      - sdk: SwiftUI.framework
+      - sdk: SwiftData.framework
+      - sdk: UserNotifications.framework
+      - sdk: StoreKit.framework
+      - sdk: Charts.framework
+      - sdk: HealthKit.framework
+      - sdk: PDFKit.framework
+      - sdk: Vision.framework           # futuro: leitura de testes por foto
+
+    # ── Build phases ──────────────────────────────────────────────
+    preBuildScripts:
+      - name: SwiftLint (opcional)
+        showEnvVars: false
+        script: |
+          if which swiftlint > /dev/null; then
+            swiftlint
+          else
+            echo "SwiftLint não instalado. Execute: brew install swiftlint"
+          fi
+
+    postBuildScripts:
+      - name: Verificar versão de build
+        showEnvVars: false
+        script: |
+          echo "Build Iara ${MARKETING_VERSION} (${CURRENT_PROJECT_VERSION}) - ${CONFIGURATION}"

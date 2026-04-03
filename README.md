@@ -83,19 +83,61 @@ Iara/
 
 ## Como configurar no Xcode
 
-1. Abra o Xcode e crie um novo projeto iOS (App)
-2. Nome do produto: `Iara`
-3. Bundle ID: `br.com.iara.app`
-4. Interface: SwiftUI
-5. Language: Swift
-6. Mínimo deployment target: iOS 17.0
-7. Adicione os arquivos da pasta `Iara/` ao projeto
-8. Adicione as capabilities:
-   - Push Notifications
-   - In-App Purchase
-9. No App Store Connect, crie os produtos de assinatura:
-   - `br.com.iara.premium.monthly` — R$ 17,90/mês
-   - `br.com.iara.premium.annual` — R$ 79,90/ano
+### Pré-requisitos
+- macOS 14+ com Xcode 15+
+- Apple Developer Account (gratuita para testar no simulador, paga para device/App Store)
+
+### Setup automático (recomendado)
+
+```bash
+# 1. Clone o repositório
+git clone https://github.com/marziolaguiarentrope/iara.git
+cd iara
+
+# 2. Execute o script de setup (instala XcodeGen e gera o .xcodeproj)
+chmod +x setup.sh && ./setup.sh
+
+# 3. Abra no Xcode
+open Iara.xcodeproj
+```
+
+### O que o script faz
+1. Verifica/instala o **Homebrew**
+2. Instala o **XcodeGen** (`brew install xcodegen`)
+3. Instala o **SwiftLint** (linting de código Swift)
+4. Roda `xcodegen generate` → cria `Iara.xcodeproj` com todas as configurações
+
+### Após abrir no Xcode
+
+#### Signing & Capabilities (obrigatório)
+1. Clique no projeto `Iara` no Navigator
+2. Selecione o target `Iara`
+3. Aba **Signing & Capabilities**
+4. Em **Team**, selecione sua conta Apple Developer
+5. O Xcode preencherá automaticamente o Provisioning Profile
+
+#### Capabilities já configuradas no projeto
+| Capability | Para que serve |
+|---|---|
+| **Push Notifications** | Lembretes de ciclo, TBC, janela fértil |
+| **In-App Purchase** | Assinatura Pro via StoreKit 2 |
+| **HealthKit** | Sincronizar dados de ciclo com o Apple Health |
+
+> Todas as capabilities estão declaradas em `Iara/Iara.entitlements` e no `project.yml`.
+
+### Produtos no App Store Connect
+
+Antes de testar compras, cadastre os produtos em [App Store Connect](https://appstoreconnect.apple.com):
+
+1. Acesse seu app → **Monetização** → **Compras no app**
+2. Crie dois produtos **Auto-Renewable Subscription**:
+
+| Product ID | Tipo | Preço sugerido |
+|---|---|---|
+| `br.com.iara.premium.monthly` | Assinatura auto-renovável | R$ 17,90/mês |
+| `br.com.iara.premium.annual` | Assinatura auto-renovável | R$ 79,90/ano |
+
+3. Ative o **Sandbox Testing** para testar sem cobrança real
 
 ---
 
